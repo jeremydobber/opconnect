@@ -1,0 +1,25 @@
+
+
+{
+  "name": "jdobber/opconnect",
+  "description": "Connect your site to OpenPanel",
+  "license": "AFL-3.0",
+  "authors": [
+    {
+      "name": "Jeremy Dobberman"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "PrestaShop\\Module\\OpConnect\\": "src/"
+    }
+  },
+  "require": {
+    "php": ">=7.1.0"
+  },
+  "config": {
+    "preferred-install": "dist",
+    "prepend-autoloader": false
+  },
+  "type": "prestashop-module"
+}

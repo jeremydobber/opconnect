@@ -1,0 +1,7 @@
+opconnect_config:
+  path: /opconnect/config
+  methods: [GET, POST]
+  defaults:
+    _controller: 'PrestaShop\Module\OpConnect\Controller\ConfigController::index'
+    _legacy_controller: AdminOpConnect
+    _legacy_link: AdminOpConnect

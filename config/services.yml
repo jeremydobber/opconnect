@@ -1,0 +1,33 @@
+services:
+  _defaults:
+    public: true
+
+  prestashop.module.opconnect.form.accountdata_form:
+    class: 'PrestaShop\Module\OpConnect\Form\AccountDataForm'
+    parent: "form.type.translatable.aware"
+    public: true
+    tags:
+      - { name: form.type }
+
+  prestashop.module.opconnect.form.accountdata_configuration:
+    class: 'PrestaShop\Module\OpConnect\Form\AccountDataConfiguration'
+    arguments: ["@prestashop.adapter.legacy.configuration"]
+
+  prestashop.module.opconnect.form.accountdata_provider:
+    class: 'PrestaShop\Module\OpConnect\Form\AccountDataProvider'
+    arguments:
+      - '@prestashop.module.opconnect.form.accountdata_configuration'
+
+  prestashop.module.opconnect.form.accountdata_form_handler:
+    class: 'PrestaShop\PrestaShop\Core\Form\Handler'
+    arguments:
+      - '@form.factory'
+      - '@prestashop.core.hook.dispatcher'
+      - '@prestashop.module.opconnect.form.accountdata_provider'
+      - 'PrestaShop\Module\OpConnect\Form\AccountDataForm'
+      - 'configuration'
+
+  PrestaShop\Module\OpConnect\Controller\ConfigController:
+    autowire: true
+    autoconfigure: true
+    tags: ['controller.service_arguments']
