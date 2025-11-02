@@ -7,4 +7,8 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
+    'PrestaShop\\Module\\OpConnect\\Controller\\ConfigController' => $baseDir . '/src/Controller/ConfigController.php',
+    'PrestaShop\\Module\\OpConnect\\Form\\AccountDataConfiguration' => $baseDir . '/src/Form/AccountDataConfiguration.php',
+    'PrestaShop\\Module\\OpConnect\\Form\\AccountDataForm' => $baseDir . '/src/Form/AccountDataForm.php',
+    'PrestaShop\\Module\\OpConnect\\Form\\AccountDataProvider' => $baseDir . '/src/Form/AccountDataProvider.php',
 );

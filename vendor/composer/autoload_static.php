@@ -22,6 +22,10 @@ class ComposerStaticInit854b59e54ccad78b5d914046fdf3939a
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'PrestaShop\\Module\\OpConnect\\Controller\\ConfigController' => __DIR__ . '/../..' . '/src/Controller/ConfigController.php',
+        'PrestaShop\\Module\\OpConnect\\Form\\AccountDataConfiguration' => __DIR__ . '/../..' . '/src/Form/AccountDataConfiguration.php',
+        'PrestaShop\\Module\\OpConnect\\Form\\AccountDataForm' => __DIR__ . '/../..' . '/src/Form/AccountDataForm.php',
+        'PrestaShop\\Module\\OpConnect\\Form\\AccountDataProvider' => __DIR__ . '/../..' . '/src/Form/AccountDataProvider.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

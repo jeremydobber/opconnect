@@ -4,9 +4,9 @@
     window.op('init', {
     {/literal}
     clientId: '{$opconnect_client_id}',
-    trackScreenViews: {$opconnect_track_screen_views},
-    trackOutgoingLinks: {$opconnect_track_outgoing_links},
-    trackAttributes: {$opconnect_track_attributes},
+    trackScreenViews: {if {$opconnect_track_screen_views} == 1 }true{else}false{/if},
+    trackOutgoingLinks: {if {$opconnect_track_outgoing_links} == 1 }true{else}false{/if},
+    trackAttributes: {if {$opconnect_track_attributes} == 1 }true{else}false{/if},
     {literal}
     });
   {/literal}
