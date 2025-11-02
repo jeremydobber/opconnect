@@ -63,6 +63,9 @@ class OpConnect extends Module
         $this->context->smarty->assign([
             'opconnect_client_id' => Configuration::get('OPCONNECT_CLIENT_ID'),
             'opconnect_server_url' => Configuration::get('OPCONNECT_SERVER_URL'),
+            'opconnect_track_attributes' => Configuration::get('OPCONNECT_TRACK_ATTRIBUTES'),
+            'opconnect_track_screen_views' => Configuration::get('OPCONNECT_TRACK_SCREEN_VIEWS'),
+            'opconnect_track_outboing_links' => Configuration::get('OPCONNECT_TRACK_OUTGOING_LINKS'),
         ]);
 
         return $this->display(__FILE__, 'trackingtag.tpl');

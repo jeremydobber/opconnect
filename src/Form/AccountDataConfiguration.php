@@ -4,12 +4,14 @@ namespace PrestaShop\Module\OpConnect\Form;
 
 use PrestaShop\PrestaShop\Core\Configuration\DataConfigurationInterface;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
-use Symfony\Component\Validator\Constraints as Assert;
 
 final class AccountDataConfiguration implements DataConfigurationInterface
 {
     public const OPCONNECT_CLIENT_ID = 'OPCONNECT_CLIENT_ID';
     public const OPCONNECT_SERVER_URL = 'OPCONNECT_SERVER_URL';
+    public const OPCONNECT_TRACK_ATTRIBUTES = false;
+    public const OPCONNECT_TRACK_OUTGOING_LINKS = false;
+    public const OPCONNECT_TRACK_SCREEN_VIEWS = false;
 
     /** var ConfigurationInterface */
     private $configuration;
@@ -24,7 +26,10 @@ final class AccountDataConfiguration implements DataConfigurationInterface
         $return = [];
 
         $return['clientId'] = $this->configuration->get(static::OPCONNECT_CLIENT_ID);
-        $return['server_url'] = $this->configuration->get(static::OPCONNECT_SERVER_URL);
+        $return['serverUrl'] = $this->configuration->get(static::OPCONNECT_SERVER_URL);
+        $return['trackAttributes'] = $this->configuration->get(static::OPCONNECT_TRACK_ATTRIBUTES);
+        $return['trackScreenViews'] = $this->configuration->get(static::OPCONNECT_TRACK_SCREEN_VIEWS);
+        $return['trackOutgoingLinks'] = $this->configuration->get(static::OPCONNECT_TRACK_OUTGOING_LINKS);
 
         return $return;
     }
@@ -35,8 +40,10 @@ final class AccountDataConfiguration implements DataConfigurationInterface
 
         if ($this->validateConfiguration($configuration)) {
             $this->configuration->set(static::OPCONNECT_CLIENT_ID, $configuration['clientId']);
-
-            $configuration['server_url'] ? $this->configuration->set(static::OPCONNECT_SERVER_URL, $configuration['server_url']) : $this->configuration->set(static::OPCONNECT_SERVER_URL, 'https://openpanel.dev/op1.js');
+            $configuration['serverUrl'] ? $this->configuration->set(static::OPCONNECT_SERVER_URL, $configuration['serverUrl']) : $this->configuration->set(static::OPCONNECT_SERVER_URL, 'https://openpanel.dev/op1.js');
+            $configuration['trackAttributes'] ? $this->configuration->set(static::OPCONNECT_TRACK_ATTRIBUTES, $configuration['trackAttributes']) : $this->configuration->set(static::OPCONNECT_TRACK_ATTRIBUTES, false);
+            $configuration['trackScreenViews'] ? $this->configuration->set(static::OPCONNECT_TRACK_SCREEN_VIEWS, $configuration['trackScreenViews']) : $this->configuration->set(static::OPCONNECT_TRACK_SCREEN_VIEWS, false);
+            $configuration['trackOutgoingLinks'] ? $this->configuration->set(static::OPCONNECT_TRACK_OUTGOING_LINKS, $configuration['trackOutgoingLinks']) : $this->configuration->set(static::OPCONNECT_TRACK_OUTGOING_LINKS, false);
         }
 
         return $errors;
@@ -47,7 +54,9 @@ final class AccountDataConfiguration implements DataConfigurationInterface
         if (isset($configuration['clientId'])) {
             $pattern = '/^[a-z,0-9]{8}-([a-z,0-9]{4}-){3}[a-z,0-9]{12}$/';
             if (preg_match($pattern, $configuration['clientId'])) {
-                return true;
+                if (!isset($configuration['serverUrl']) || (filter_var($configuration['serverUrl'], FILTER_SANITIZE_URL))) {
+                    return true;
+                }
             };
         };
 
