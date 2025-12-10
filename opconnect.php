@@ -58,6 +58,7 @@ class OpConnect extends Module
         Tools::redirectAdmin($route);
     }
 
+    // Could also use displayAfterTitleTag to put it in the head section
     public function hookDisplayBeforeBodyClosingTag()
     {
         $this->context->smarty->assign([
@@ -65,7 +66,7 @@ class OpConnect extends Module
             'opconnect_server_url' => Configuration::get('OPCONNECT_SERVER_URL'),
             'opconnect_track_attributes' => Configuration::get('OPCONNECT_TRACK_ATTRIBUTES'),
             'opconnect_track_screen_views' => Configuration::get('OPCONNECT_TRACK_SCREEN_VIEWS'),
-            'opconnect_track_outboing_links' => Configuration::get('OPCONNECT_TRACK_OUTGOING_LINKS'),
+            'opconnect_track_outgoing_links' => Configuration::get('OPCONNECT_TRACK_OUTGOING_LINKS'),
         ]);
 
         return $this->display(__FILE__, 'trackingtag.tpl');

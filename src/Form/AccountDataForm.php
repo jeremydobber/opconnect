@@ -27,7 +27,7 @@ class AccountDataForm extends TranslatorAwareType
                 UrlType::class,
                 [
                     'label' => $this->trans('Url of your OpenPanel instance', 'Modules.Opconnect.Admin'),
-                    'help' => $this->trans('By default: %url%', 'Modules.Opconnect.Admin', ['%url%' => 'https://openpanel.dev/op1.js']),
+                    'help' => $this->trans('By default: %url%', 'Modules.Opconnect.Admin', ['%url%' => 'https://openpanel.dev/api']),
                     'default_protocol' => 'https',
                     'invalid_message' => $this->trans('This doesn\'t seem to be a valid url!', 'Modules.Opconnect.Admin'),
                     'required' => false,

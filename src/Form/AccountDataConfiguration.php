@@ -40,7 +40,7 @@ final class AccountDataConfiguration implements DataConfigurationInterface
 
         if ($this->validateConfiguration($configuration)) {
             $this->configuration->set(static::OPCONNECT_CLIENT_ID, $configuration['clientId']);
-            $configuration['serverUrl'] ? $this->configuration->set(static::OPCONNECT_SERVER_URL, $configuration['serverUrl']) : $this->configuration->set(static::OPCONNECT_SERVER_URL, 'https://openpanel.dev/op1.js');
+            $configuration['serverUrl'] ? $this->configuration->set(static::OPCONNECT_SERVER_URL, $configuration['serverUrl']) : $this->configuration->set(static::OPCONNECT_SERVER_URL, 'https://openpanel.dev/api');
             !empty($configuration['trackAttributes']) ? $this->configuration->set(static::OPCONNECT_TRACK_ATTRIBUTES, $configuration['trackAttributes']) : $this->configuration->set(static::OPCONNECT_TRACK_ATTRIBUTES, 0);
             !empty($configuration['trackScreenViews']) ? $this->configuration->set(static::OPCONNECT_TRACK_SCREEN_VIEWS, $configuration['trackScreenViews']) : $this->configuration->set(static::OPCONNECT_TRACK_SCREEN_VIEWS, 0);
             !empty($configuration['trackOutgoingLinks']) ? $this->configuration->set(static::OPCONNECT_TRACK_OUTGOING_LINKS, $configuration['trackOutgoingLinks']) : $this->configuration->set(static::OPCONNECT_TRACK_OUTGOING_LINKS, 0);
